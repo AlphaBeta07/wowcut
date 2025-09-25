@@ -290,7 +290,15 @@ async def get_customer_appointments(mobile_number: str):
 async def get_barber_appointments(barber_id: str):
     """Get appointments for a barber"""
     appointments = await db.appointments.find({"barber_id": barber_id}).to_list(1000)
-    return [parse_from_mongo(appointment) for appointment in appointments]
+    
+    # Clean up MongoDB ObjectId fields
+    cleaned_appointments = []
+    for appointment in appointments:
+        if '_id' in appointment:
+            del appointment['_id']
+        cleaned_appointments.append(parse_from_mongo(appointment))
+    
+    return cleaned_appointments
 
 @api_router.put("/appointments/{appointment_id}/status")
 async def update_appointment_status(appointment_id: str, status: str):
