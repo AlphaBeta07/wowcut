@@ -208,7 +208,15 @@ async def get_barber_slots(barber_id: str, date: Optional[str] = None):
         query["date"] = date
     
     slots = await db.time_slots.find(query).to_list(1000)
-    return [parse_from_mongo(slot) for slot in slots]
+    
+    # Clean up MongoDB ObjectId fields
+    cleaned_slots = []
+    for slot in slots:
+        if '_id' in slot:
+            del slot['_id']
+        cleaned_slots.append(parse_from_mongo(slot))
+    
+    return cleaned_slots
 
 @api_router.put("/slots/{slot_id}/availability")
 async def update_slot_availability(slot_id: str, is_available: bool):
