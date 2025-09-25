@@ -18,6 +18,14 @@ const BarberDashboard = ({ userData, onLogout }) => {
   useEffect(() => {
     loadAppointments();
     loadTimeSlots();
+    
+    // Set up periodic refresh to sync with customer bookings
+    const refreshInterval = setInterval(() => {
+      loadAppointments();
+      loadTimeSlots();
+    }, 10000); // Refresh every 10 seconds
+    
+    return () => clearInterval(refreshInterval);
   }, []);
 
   const loadAppointments = async () => {
