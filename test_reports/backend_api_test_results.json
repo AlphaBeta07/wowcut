@@ -1,0 +1,124 @@
+{
+  "summary": {
+    "tests_run": 19,
+    "tests_passed": 19,
+    "success_rate": 100.0,
+    "timestamp": "2025-09-25T17:30:10.571615"
+  },
+  "detailed_results": [
+    {
+      "test_name": "Health Check",
+      "success": true,
+      "details": "Status: 200",
+      "timestamp": "2025-09-25T17:30:10.124243"
+    },
+    {
+      "test_name": "Sample Data Creation",
+      "success": true,
+      "details": "Status: 200",
+      "timestamp": "2025-09-25T17:30:10.182077"
+    },
+    {
+      "test_name": "Customer Login",
+      "success": true,
+      "details": "Status: 200",
+      "timestamp": "2025-09-25T17:30:10.219763"
+    },
+    {
+      "test_name": "Barber Login",
+      "success": true,
+      "details": "Status: 200",
+      "timestamp": "2025-09-25T17:30:10.257168"
+    },
+    {
+      "test_name": "Get Nearby Barbers",
+      "success": true,
+      "details": "Status: 200",
+      "timestamp": "2025-09-25T17:30:10.296679"
+    },
+    {
+      "test_name": "Sample Barber ID Retrieved",
+      "success": true,
+      "details": "Barber ID: ef565d95-8b82-4bee-8e36-79211b4846c4",
+      "timestamp": "2025-09-25T17:30:10.297274"
+    },
+    {
+      "test_name": "Get Barber Slots",
+      "success": true,
+      "details": "Status: 200",
+      "timestamp": "2025-09-25T17:30:10.332745"
+    },
+    {
+      "test_name": "Sample Slot ID Retrieved",
+      "success": true,
+      "details": "Slot ID: e7e163c5-921d-44ad-bf57-1bae5c350fad",
+      "timestamp": "2025-09-25T17:30:10.333313"
+    },
+    {
+      "test_name": "Appointment Booking",
+      "success": true,
+      "details": "Status: 200",
+      "timestamp": "2025-09-25T17:30:10.376790"
+    },
+    {
+      "test_name": "Appointment ID Retrieved",
+      "success": true,
+      "details": "Appointment ID: 7d31e02c-8d6d-48f1-8ec4-944229b1028a",
+      "timestamp": "2025-09-25T17:30:10.377404"
+    },
+    {
+      "test_name": "Check Slot Availability After Booking",
+      "success": true,
+      "details": "Status: 200",
+      "timestamp": "2025-09-25T17:30:10.409416"
+    },
+    {
+      "test_name": "Slot Marked as Unavailable",
+      "success": true,
+      "details": "Slot correctly marked as unavailable",
+      "timestamp": "2025-09-25T17:30:10.410046"
+    },
+    {
+      "test_name": "Get Barber Appointments",
+      "success": true,
+      "details": "Status: 200",
+      "timestamp": "2025-09-25T17:30:10.444641"
+    },
+    {
+      "test_name": "Appointment Visible to Barber",
+      "success": true,
+      "details": "Appointment correctly appears in barber dashboard",
+      "timestamp": "2025-09-25T17:30:10.445350"
+    },
+    {
+      "test_name": "Get Customer Appointments",
+      "success": true,
+      "details": "Status: 200",
+      "timestamp": "2025-09-25T17:30:10.500015"
+    },
+    {
+      "test_name": "Appointment Visible to Customer",
+      "success": true,
+      "details": "Appointment correctly appears in customer dashboard",
+      "timestamp": "2025-09-25T17:30:10.500759"
+    },
+    {
+      "test_name": "Cancel Appointment",
+      "success": true,
+      "details": "Status: 200",
+      "timestamp": "2025-09-25T17:30:10.535008"
+    },
+    {
+      "test_name": "Check Slot Availability After Cancellation",
+      "success": true,
+      "details": "Status: 200",
+      "timestamp": "2025-09-25T17:30:10.570658"
+    },
+    {
+      "test_name": "Slot Available After Cancellation",
+      "success": true,
+      "details": "Slot correctly marked as available after cancellation",
+      "timestamp": "2025-09-25T17:30:10.571331"
+    }
+  ]
+}
