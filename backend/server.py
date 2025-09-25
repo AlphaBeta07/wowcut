@@ -134,10 +134,18 @@ async def get_nearby_barbers(lat: Optional[float] = None, lng: Optional[float] =
     """Get nearby barbers based on location"""
     barbers = await db.barbers.find().to_list(1000)
     
+    # Clean up MongoDB ObjectId fields
+    cleaned_barbers = []
+    for barber in barbers:
+        # Remove MongoDB ObjectId field
+        if '_id' in barber:
+            del barber['_id']
+        cleaned_barbers.append(parse_from_mongo(barber))
+    
     if lat and lng:
         # Filter barbers within radius
         nearby_barbers = []
-        for barber in barbers:
+        for barber in cleaned_barbers:
             if barber.get('latitude') and barber.get('longitude'):
                 distance = calculate_distance(lat, lng, barber['latitude'], barber['longitude'])
                 if distance <= radius_km:
@@ -146,9 +154,9 @@ async def get_nearby_barbers(lat: Optional[float] = None, lng: Optional[float] =
         
         # Sort by distance
         nearby_barbers.sort(key=lambda x: x.get('distance_km', float('inf')))
-        barbers = nearby_barbers
+        return nearby_barbers
     
-    return [parse_from_mongo(barber) for barber in barbers]
+    return cleaned_barbers
 
 @api_router.get("/barbers/{barber_id}")
 async def get_barber(barber_id: str):
