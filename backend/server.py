@@ -349,7 +349,13 @@ def calculate_distance(lat1: float, lng1: float, lat2: float, lng2: float) -> fl
 # Sample data creation endpoint (for testing)
 @api_router.post("/sample-data")
 async def create_sample_data():
-    """Create sample barbers and slots for testing"""
+    """Create sample barbers and slots for testing - only if they don't exist"""
+    
+    # Check if sample data already exists
+    existing_barbers = await db.barbers.count_documents({})
+    if existing_barbers > 0:
+        return {"message": "Sample data already exists, skipping creation"}
+    
     sample_barbers = [
         {
             "id": str(uuid.uuid4()),
@@ -373,12 +379,7 @@ async def create_sample_data():
         }
     ]
     
-    # Clear existing data
-    await db.barbers.delete_many({})
-    await db.time_slots.delete_many({})
-    await db.appointments.delete_many({})
-    
-    # Insert sample barbers
+    # Insert sample barbers (no clearing of existing data)
     await db.barbers.insert_many(sample_barbers)
     
     # Create sample slots for each barber
