@@ -382,20 +382,22 @@ async def create_sample_data():
     # Insert sample barbers (no clearing of existing data)
     await db.barbers.insert_many(sample_barbers)
     
-    # Create sample slots for each barber
-    for barber in sample_barbers:
-        for day_offset in range(7):  # Next 7 days
-            date = (datetime.now() + timedelta(days=day_offset)).strftime("%Y-%m-%d")
-            for hour in [10, 11, 14, 15, 16, 17]:  # Sample hours
-                slot = {
-                    "id": str(uuid.uuid4()),
-                    "barber_id": barber["id"],
-                    "date": date,
-                    "time": f"{hour:02d}:00",
-                    "is_available": True,
-                    "created_at": datetime.now(timezone.utc).isoformat()
-                }
-                await db.time_slots.insert_one(slot)
+    # Create sample slots for each barber only if no slots exist
+    existing_slots = await db.time_slots.count_documents({})
+    if existing_slots == 0:
+        for barber in sample_barbers:
+            for day_offset in range(7):  # Next 7 days
+                date = (datetime.now() + timedelta(days=day_offset)).strftime("%Y-%m-%d")
+                for hour in [10, 11, 14, 15, 16, 17]:  # Sample hours
+                    slot = {
+                        "id": str(uuid.uuid4()),
+                        "barber_id": barber["id"],
+                        "date": date,
+                        "time": f"{hour:02d}:00",
+                        "is_available": True,
+                        "created_at": datetime.now(timezone.utc).isoformat()
+                    }
+                    await db.time_slots.insert_one(slot)
     
     return {"message": "Sample data created successfully"}
 
