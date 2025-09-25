@@ -164,6 +164,11 @@ async def get_barber(barber_id: str):
     barber = await db.barbers.find_one({"id": barber_id})
     if not barber:
         raise HTTPException(status_code=404, detail="Barber not found")
+    
+    # Remove MongoDB ObjectId field
+    if '_id' in barber:
+        del barber['_id']
+    
     return parse_from_mongo(barber)
 
 # Time slot management
